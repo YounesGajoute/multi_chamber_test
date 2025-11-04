@@ -30,3 +30,4 @@ dist/
 # Local data
 data/
 database/*.db
+*.md
