@@ -1,0 +1,39 @@
+// Polkit rules for Multi-Chamber Test Application
+// Location: /etc/polkit-1/rules.d/10-multi-chamber-usb.rules
+//
+// These rules allow the multi-chamber application to mount/unmount USB devices
+// without requiring root privileges
+//
+// After installing, restart polkit: sudo systemctl restart polkit
+
+// Allow mounting of FAT32 USB storage devices
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.udisks2.filesystem-mount" &&
+        subject.isInGroup("plugdev")) {
+        
+        // Only allow mounting of FAT32 (vfat) filesystems
+        if (action.lookup("device.filesystem.type") == "vfat") {
+            return polkit.Result.YES;
+        }
+    }
+});
+
+// Allow unmounting of USB storage devices
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.udisks2.filesystem-unmount" &&
+        subject.isInGroup("plugdev")) {
+        return polkit.Result.YES;
+    }
+});
+
+// Allow checking filesystem info
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.udisks2.filesystem-check" &&
+        subject.isInGroup("plugdev")) {
+        return polkit.Result.YES;
+    }
+});
+
+// Note: Add your application user to the plugdev group:
+// sudo usermod -a -G plugdev $USER
+

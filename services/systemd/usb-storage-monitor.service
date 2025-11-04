@@ -1,0 +1,35 @@
+[Unit]
+Description=Multi-Chamber USB Storage Monitor Service
+Documentation=file:///home/bot/multi_chamber_test/PRINTER_USB_SERVICES_ANALYSIS.md
+After=multi-user.target local-fs.target
+Wants=network.target
+
+[Service]
+Type=simple
+ExecStart=/home/bot/multi_chamber_test/services/scripts/usb-storage-monitor.sh
+ExecStopPost=/home/bot/multi_chamber_test/services/scripts/usb-storage-cleanup.sh
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Environment
+Environment="FLAG_DIR=/tmp"
+Environment="MOUNT_BASE=/media/usb"
+Environment="SUPPORTED_FS=vfat"
+Environment="CHECK_INTERVAL=5"
+
+# Security
+User=root
+Group=root
+# Note: Requires root for mounting, consider using polkit in production
+
+# Resource limits
+LimitNOFILE=1024
+MemoryLimit=100M
+CPUQuota=15%
+
+[Install]
+WantedBy=multi-user.target
+Alias=fat32-usb-monitor.service
+

@@ -1,0 +1,33 @@
+[Unit]
+Description=Multi-Chamber Printer Monitor Service
+Documentation=file:///home/bot/multi_chamber_test/PRINTER_USB_SERVICES_ANALYSIS.md
+After=multi-user.target
+Wants=network.target
+
+[Service]
+Type=simple
+ExecStart=/home/bot/multi_chamber_test/services/scripts/printer-monitor.sh
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Environment
+Environment="FLAG_DIR=/tmp"
+Environment="PRINTER_VENDOR_ID=0a5f"
+Environment="PRINTER_PRODUCT_IDS=0x0052,0x00a8"
+
+# Security
+User=root
+Group=root
+# Note: Requires root for device access, consider using polkit in production
+
+# Resource limits
+LimitNOFILE=1024
+MemoryLimit=50M
+CPUQuota=10%
+
+[Install]
+WantedBy=multi-user.target
+Alias=zebra-printer-monitor.service
+

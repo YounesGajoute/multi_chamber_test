@@ -1,0 +1,23 @@
+{
+    "_comment": "Sequential Scan Option Configuration",
+    "_version": "1.0",
+    "_last_modified": "2025-10-31",
+    
+    "mode": "counter",
+    
+    "counter_validation_enabled": true,
+    "enforce_sequential": true,
+    "block_duplicates": true,
+    "auto_reset": true,
+    "allow_manual_counter_set": false,
+    "emergency_bypass": false,
+    
+    "require_override_auth": true,
+    "log_all_scans": true,
+    
+    "backup_interval_scans": 100,
+    "backup_interval_hours": 24,
+    "archive_after_days": 30,
+    "max_archive_files": 2
+}
+

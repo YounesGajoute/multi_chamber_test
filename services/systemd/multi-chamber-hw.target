@@ -1,0 +1,9 @@
+[Unit]
+Description=Multi-Chamber Hardware Services Target
+Documentation=file:///home/bot/multi_chamber_test/PRINTER_USB_SERVICES_ANALYSIS.md
+Requires=printer-monitor.service usb-storage-monitor.service
+After=printer-monitor.service usb-storage-monitor.service
+
+[Install]
+WantedBy=multi-user.target
+

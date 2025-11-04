@@ -1,0 +1,63 @@
+# UDEV Rules for Multi-Chamber Test Application
+# Location: /etc/udev/rules.d/99-multi-chamber-devices.rules
+#
+# After installing, reload with: sudo udevadm control --reload-rules && sudo udevadm trigger
+
+# ==============================================================================
+# Zebra ZD421 Printer Rules
+# ==============================================================================
+
+# Detect Zebra Technologies printers (Vendor ID: 0x0a5f)
+# ZD421 Product IDs: 0x0052, 0x00a8
+
+# Create symlink for Zebra printer
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0a5f", ATTRS{idProduct}=="0052", SYMLINK+="zebra_printer", MODE="0666", GROUP="lp"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0a5f", ATTRS{idProduct}=="00a8", SYMLINK+="zebra_printer", MODE="0666", GROUP="lp"
+
+# USB printer device (fallback)
+SUBSYSTEM=="usb", KERNEL=="lp[0-9]*", ATTRS{idVendor}=="0a5f", SYMLINK+="usb_printer", MODE="0666", GROUP="lp"
+
+# Trigger printer-monitor service on Zebra printer connection
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0a5f", ATTRS{idProduct}=="0052", ACTION=="add", TAG+="systemd", ENV{SYSTEMD_WANTS}="printer-monitor.service"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0a5f", ATTRS{idProduct}=="00a8", ACTION=="add", TAG+="systemd", ENV{SYSTEMD_WANTS}="printer-monitor.service"
+
+# Create flag file on printer connection
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0a5f", ACTION=="add", RUN+="/bin/sh -c 'echo \"$devpath\" > /tmp/printer_connected && echo \"/dev/usb/lp0\" > /tmp/printer_device_path'"
+
+# Remove flag file on printer disconnection
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0a5f", ACTION=="remove", RUN+="/bin/sh -c 'rm -f /tmp/printer_connected /tmp/printer_available /tmp/printer_device_path'"
+
+# ==============================================================================
+# USB Storage Device Rules (FAT32 only)
+# ==============================================================================
+
+# Detect USB storage devices with FAT32 filesystem
+SUBSYSTEM=="block", KERNEL=="sd[a-z][0-9]*", ENV{ID_FS_TYPE}=="vfat", ENV{ID_BUS}=="usb", ENV{ID_FS_USAGE}=="filesystem", ACTION=="add", TAG+="systemd", ENV{SYSTEMD_WANTS}="usb-storage-monitor.service"
+
+# Set permissions for FAT32 USB devices
+SUBSYSTEM=="block", KERNEL=="sd[a-z][0-9]*", ENV{ID_FS_TYPE}=="vfat", ENV{ID_BUS}=="usb", MODE="0666", GROUP="plugdev"
+
+# Create flag file on FAT32 USB connection
+SUBSYSTEM=="block", KERNEL=="sd[a-z][0-9]*", ENV{ID_FS_TYPE}=="vfat", ENV{ID_BUS}=="usb", ACTION=="add", RUN+="/bin/sh -c 'echo \"$devnode\" > /tmp/usb_storage_device && echo \"vfat\" > /tmp/usb_storage_filesystem'"
+
+# Trigger cleanup on USB removal
+SUBSYSTEM=="block", KERNEL=="sd[a-z][0-9]*", ENV{ID_BUS}=="usb", ACTION=="remove", RUN+="/bin/sh -c 'rm -f /tmp/usb_storage_connected /tmp/usb_storage_device /tmp/usb_storage_path /tmp/usb_storage_filesystem /tmp/usb_storage_info.json'"
+
+# ==============================================================================
+# Additional Symlinks
+# ==============================================================================
+
+# Alternative printer symlinks
+SUBSYSTEM=="usb", KERNEL=="lp[0-9]*", ATTRS{idVendor}=="0a5f", SYMLINK+="zpl_printer"
+
+# Label USB storage for easier identification
+SUBSYSTEM=="block", KERNEL=="sd[a-z][0-9]*", ENV{ID_FS_TYPE}=="vfat", ENV{ID_BUS}=="usb", ENV{ID_FS_LABEL}=="*", SYMLINK+="usb_fat32_%E{ID_FS_LABEL}"
+
+# ==============================================================================
+# Permissions Groups
+# ==============================================================================
+
+# Add users to appropriate groups:
+# sudo usermod -a -G lp $USER        # For printer access
+# sudo usermod -a -G plugdev $USER   # For USB device access
+

@@ -1,0 +1,92 @@
+{
+    "_comment": "Quality Permissions Configuration",
+    "_version": "1.0",
+    "_last_modified": "2025-10-31",
+    
+    "quality_levels": {
+        "0": {
+            "name": "None",
+            "description": "No quality access (OPERATOR, MAINTENANCE)"
+        },
+        "1": {
+            "name": "Quality Controller",
+            "description": "Can override validation errors"
+        },
+        "2": {
+            "name": "Quality Admin",
+            "description": "Full quality control access"
+        },
+        "3": {
+            "name": "System Admin",
+            "description": "Full system access including counter configuration"
+        }
+    },
+    
+    "override_reasons": [
+        {
+            "code": "REWORK",
+            "description": "Rework - Part returned for retest",
+            "requires_comment": false
+        },
+        {
+            "code": "PRODUCTION_ISSUE",
+            "description": "Production Issue - Out of sequence manufacturing",
+            "requires_comment": true
+        },
+        {
+            "code": "SYSTEM_ERROR",
+            "description": "System Error - Counter system malfunction",
+            "requires_comment": true
+        },
+        {
+            "code": "SPECIAL_APPROVAL",
+            "description": "Special Approval - Management authorized",
+            "requires_comment": true
+        },
+        {
+            "code": "CUSTOM",
+            "description": "Other - See comments",
+            "requires_comment": true
+        }
+    ],
+    
+    "override_limits": {
+        "per_hour": 5,
+        "per_day": 20,
+        "per_week": 50,
+        "alert_threshold_hour": 4,
+        "alert_threshold_day": 15
+    },
+    
+    "permissions": {
+        "OPERATOR": {
+            "counter_override": false,
+            "test_rerun": false,
+            "counter_history_view": false,
+            "counter_reset": false,
+            "counter_config": false
+        },
+        "MAINTENANCE": {
+            "counter_override": false,
+            "test_rerun": false,
+            "counter_history_view": false,
+            "counter_reset": false,
+            "counter_config": false
+        },
+        "QUALITY": {
+            "counter_override": true,
+            "test_rerun": true,
+            "counter_history_view": true,
+            "counter_reset": false,
+            "counter_config": false
+        },
+        "ADMIN": {
+            "counter_override": true,
+            "test_rerun": true,
+            "counter_history_view": true,
+            "counter_reset": true,
+            "counter_config": true
+        }
+    }
+}
+

@@ -1,0 +1,16 @@
+{
+    "_comment": "Test Mode Configuration - 3 Modes Available",
+    "_version": "1.0",
+    "_last_modified": "2025-10-31",
+    
+    "test_mode": "sequential",
+    "default_mode": "sequential",
+    
+    "manual_mode_enabled": true,
+    "reference_mode_enabled": true,
+    "sequential_mode_enabled": true,
+    
+    "allow_mode_switching": true,
+    "require_admin_to_switch": true,
+    "show_mode_warning": true
+}

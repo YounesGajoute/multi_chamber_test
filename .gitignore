@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.env/
+
+# Logs and temp
+*.log
+*.tmp
+*.bak
+*.swp
+
+# System
+.DS_Store
+Thumbs.db
+
+# IDE and project settings
+.vscode/
+.idea/
+
+# Compiled or cache
+*.egg-info/
+build/
+dist/
+
+# Local data
+data/
+database/*.db

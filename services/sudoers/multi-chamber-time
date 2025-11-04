@@ -1,0 +1,35 @@
+# Sudoers configuration for Multi-Chamber Test Application
+# Time Management Permissions
+#
+# This file allows the bot user to manage system time and RTC
+# without requiring a password prompt.
+#
+# Installation:
+#   sudo cp multi-chamber-time /etc/sudoers.d/
+#   sudo chmod 0440 /etc/sudoers.d/multi-chamber-time
+#   sudo chown root:root /etc/sudoers.d/multi-chamber-time
+#
+# Security Note:
+#   These permissions are necessary for the application to set
+#   system time and synchronize the RTC. The commands are restricted
+#   to specific time management operations only.
+
+# timedatectl - Modern systemd time management (preferred method)
+bot ALL=(ALL) NOPASSWD: /usr/bin/timedatectl set-time *
+bot ALL=(ALL) NOPASSWD: /usr/bin/timedatectl set-ntp *
+bot ALL=(ALL) NOPASSWD: /usr/bin/timedatectl set-timezone *
+
+# date - Legacy system time setting (fallback method)
+bot ALL=(ALL) NOPASSWD: /usr/bin/date -s *
+
+# hwclock - Hardware RTC management (fallback and verification)
+bot ALL=(ALL) NOPASSWD: /usr/bin/hwclock --systohc
+bot ALL=(ALL) NOPASSWD: /usr/bin/hwclock --hctosys
+bot ALL=(ALL) NOPASSWD: /usr/bin/hwclock --show
+bot ALL=(ALL) NOPASSWD: /usr/bin/hwclock --get
+bot ALL=(ALL) NOPASSWD: /usr/bin/hwclock --set *
+
+# Allow reading timedatectl status without sudo
+# (This doesn't require passwordless sudo, but included for completeness)
+bot ALL=(ALL) NOPASSWD: /usr/bin/timedatectl status
+

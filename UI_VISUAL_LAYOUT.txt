@@ -1,0 +1,452 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                      MULTI-CHAMBER TEST - MAIN TAB UI                      ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓  │
+│  ┃ 1. STATUS SECTION                                   [Dynamic Color] ┃  │
+│  ┃                                                                      ┃  │
+│  ┃            ╔═══════════════════════════════════════════╗             ┃  │
+│  ┃            ║  System Idle / Filling / Testing...      ║             ┃  │
+│  ┃            ╚═══════════════════════════════════════════╝             ┃  │
+│  ┃                     [Color changes with state]                       ┃  │
+│  ┃                                                                      ┃  │
+│  ┃            Last Reference: EBA000157 (Sequential mode only)          ┃  │
+│  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓  │
+│  ┃ 2. REFERENCE SECTION                        [Mode-Dependent Content]┃  │
+│  ┃                                                                      ┃  │
+│  ┃  ┌────────────────────────────────────────────────────────────┐    ┃  │
+│  ┃  │ MODE: REFERENCE or SEQUENTIAL                              │    ┃  │
+│  ┃  ├────────────────────────────────────────────────────────────┤    ┃  │
+│  ┃  │                                                            │    ┃  │
+│  ┃  │  Test Reference / Sequential Scan Test                     │    ┃  │
+│  ┃  │  Scan barcode to load parameters (instructions vary)       │    ┃  │
+│  ┃  │                                                            │    ┃  │
+│  ┃  │  Scan Barcode:  [___________________________]  ◄ Auto-focus│    ┃  │
+│  ┃  │                                                            │    ┃  │
+│  ┃  │  Current Reference:  EB3400150                             │    ┃  │
+│  ┃  └────────────────────────────────────────────────────────────┘    ┃  │
+│  ┃                                                                      ┃  │
+│  ┃  ┌────────────────────────────────────────────────────────────┐    ┃  │
+│  ┃  │ MODE: MANUAL                                               │    ┃  │
+│  ┃  ├────────────────────────────────────────────────────────────┤    ┃  │
+│  ┃  │                                                            │    ┃  │
+│  ┃  │  Test Configuration                                        │    ┃  │
+│  ┃  │  Using chamber parameters from settings.                   │    ┃  │
+│  ┃  │                                                            │    ┃  │
+│  ┃  └────────────────────────────────────────────────────────────┘    ┃  │
+│  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓  │
+│  ┃ 3. CHAMBER PRESSURE MONITORING                [3 Enhanced Gauges]  ┃  │
+│  ┃                                                                      ┃  │
+│  ┃      Chamber 1           Chamber 2           Chamber 3              ┃  │
+│  ┃                                                                      ┃  │
+│  ┃         ╭───╮               ╭───╮               ╭───╮               ┃  │
+│  ┃       ╱  △  ╲             ╱  △  ╲             ╱  △  ╲              ┃  │
+│  ┃      │   │   │           │   │   │           │   │   │             ┃  │
+│  ┃     ║500│   │300║       ║500│   │300║       ║500│   │300║         ┃  │
+│  ┃     ║   │ ╱ │   ║       ║   │ ╱ │   ║       ║   │ ╱ │   ║         ┃  │
+│  ┃     ║   │●  │   ║       ║   │●  │   ║       ║   │●  │   ║         ┃  │
+│  ┃     ║   │ ▼ │   ║       ║   │ ▼ │   ║       ║   │ ▼ │   ║         ┃  │
+│  ┃     ║400│295│200║       ║400│310│200║       ║400│288│200║         ┃  │
+│  ┃      │   │   │           │   │   │           │   │   │             ┃  │
+│  ┃       ╲  │  ╱             ╲  │  ╱             ╲  │  ╱              ┃  │
+│  ┃         ╰─▽─╯               ╰─▽─╯               ╰─▽─╯               ┃  │
+│  ┃         mbar                mbar                mbar                ┃  │
+│  ┃                                                                      ┃  │
+│  ┃  Legend: △ = Target   ▽ = Threshold   ● = Pivot   / = Pointer      ┃  │
+│  ┃          Green arc = Tolerance zone                                 ┃  │
+│  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓  │
+│  ┃ 4. LEAK TEST PROGRESS                           [Timeline Bar]     ┃  │
+│  ┃                                                                      ┃  │
+│  ┃  Leak Test Progress                                                 ┃  │
+│  ┃                                                                      ┃  │
+│  ┃  ┌────────────────────────────────────────────────────────────┐    ┃  │
+│  ┃  │████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░│    ┃  │
+│  ┃  └────────────────────────────────────────────────────────────┘    ┃  │
+│  ┃  0:00                                                     5:00      ┃  │
+│  ┃                                                                      ┃  │
+│  ┃  [Blue fill shows progress during TESTING phase only]               ┃  │
+│  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓  │
+│  ┃ 5. CONTROL BUTTONS                                                  ┃  │
+│  ┃                                                                      ┃  │
+│  ┃     ┌─────────────────┐        ┌─────────────────┐                 ┃  │
+│  ┃     │  START TEST     │        │   STOP TEST     │                 ┃  │
+│  ┃     │    [Blue]       │        │     [Red]       │                 ┃  │
+│  ┃     └─────────────────┘        └─────────────────┘                 ┃  │
+│  ┃                                                                      ┃  │
+│  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  │
+└──────────────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════
+                            DETAILED GAUGE ANATOMY
+═══════════════════════════════════════════════════════════════════════════
+
+                          Enhanced Pressure Gauge
+                          ┌─────────────────┐
+                          │                 │
+                      ╱ ─ ─ ─ △ ─ ─ ─ ╲    │  △ Target Marker (Green)
+                    ╱       │ │       ╲    │  ▽ Threshold Marker (Red)
+                  ╱     500 │ │ 400     ╲  │  ~~~ Tolerance Zone (Light Green)
+                │           │ │           │ │  ━━━ Scale Arc (Gray, 14px thick)
+                │        ~~│●│~~          │ │  ● Pivot Point (Blue)
+                │       ~~~│/│~~~         │ │  / Pointer (Blue, 4px, rotates)
+                │          │ │            │ │  295 Digital Value (Blue, updates)
+                │          │295           │ │
+                │      200 │ │ 300        │ │
+                  ╲        │ │          ╱  │
+                    ╲      │▽│        ╱    │
+                      ╲ ─ ─│─│─ ─ ─ ╱      │
+                          mbar            │
+                          └─────────────────┘
+                         150px × 150px
+                         (configurable)
+
+GAUGE STATES:
+┌──────────────────────────────────────────────────────────────────────┐
+│ NORMAL STATE         │ DISABLED STATE      │ FAILED STATE           │
+├──────────────────────┼─────────────────────┼────────────────────────┤
+│ • White background   │ • Gray background   │ • Light red background │
+│ • Blue pointer       │ • No pointer        │ • Red pointer          │
+│ • All markers shown  │ • "Disabled" text   │ • "FAILED" text        │
+│ • Black scale labels │ • No markers        │ • Red scale/labels     │
+│ • Blue digital value │ • No values         │ • Red digital value    │
+│ • Gray border (2px)  │ • Gray border (2px) │ • Red border (3px)     │
+└──────────────────────┴─────────────────────┴────────────────────────┘
+
+ANGLE CALCULATION:
+  Pressure Range: 0 - 500 mbar
+  Arc Range: 150° to -150° (300° total sweep)
+  Formula: angle = 150 - (pressure × 300 / 500)
+  
+  Examples:
+    0 mbar   → 150°  (far left)
+    250 mbar → 0°    (straight down)
+    500 mbar → -150° (far right)
+
+
+═══════════════════════════════════════════════════════════════════════════
+                           TEST MODE COMPARISON
+═══════════════════════════════════════════════════════════════════════════
+
+┌─────────────────┬──────────────────┬──────────────────┬──────────────────┐
+│                 │  MANUAL MODE     │ REFERENCE MODE   │ SEQUENTIAL MODE  │
+├─────────────────┼──────────────────┼──────────────────┼──────────────────┤
+│ Use Case        │ Development      │ Legacy Testing   │ Production       │
+│                 │ Debugging        │ Database Lookup  │ Full Traceability│
+├─────────────────┼──────────────────┼──────────────────┼──────────────────┤
+│ Barcode Entry   │ NO               │ YES              │ YES              │
+├─────────────────┼──────────────────┼──────────────────┼──────────────────┤
+│ Barcode Format  │ N/A              │ Any string       │ RRRRCCCC (9 char)│
+│                 │                  │ (full = ref ID)  │ NO DASH!         │
+├─────────────────┼──────────────────┼──────────────────┼──────────────────┤
+│ Example Barcode │ N/A              │ 'EB3400150'      │ 'EB3400150'      │
+│                 │                  │ → ref 'EB3400150'│ → EB34 + 00150   │
+├─────────────────┼──────────────────┼──────────────────┼──────────────────┤
+│ Counter         │ NO               │ NO               │ YES              │
+│ Validation      │                  │                  │ • Sequence check │
+│                 │                  │                  │ • Duplicate check│
+│                 │                  │                  │ • Quality ovrd   │
+├─────────────────┼──────────────────┼──────────────────┼──────────────────┤
+│ Parameters From │ Settings Tab     │ Database (ref)   │ Database (ref)   │
+├─────────────────┼──────────────────┼──────────────────┼──────────────────┤
+│ Can Start       │ Immediately      │ After scan       │ After scan       │
+│ Without Scan    │                  │                  │ (with validation)│
+├─────────────────┼──────────────────┼──────────────────┼──────────────────┤
+│ Counter Status  │ Hidden           │ Hidden           │ Visible          │
+│ Label           │                  │                  │ (shows validation│
+├─────────────────┼──────────────────┼──────────────────┼──────────────────┤
+│ Quality         │ NO               │ NO               │ YES              │
+│ Override        │                  │                  │ (for failures)   │
+└─────────────────┴──────────────────┴──────────────────┴──────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════
+                        COLOR CODING & STATE FEEDBACK
+═══════════════════════════════════════════════════════════════════════════
+
+STATUS BACKGROUND COLORS:
+┌────────────┬─────────────┬──────────────┬─────────────────────────────┐
+│ State      │ Color       │ Style        │ When Active                 │
+├────────────┼─────────────┼──────────────┼─────────────────────────────┤
+│ IDLE       │ Gray        │ StatusBg     │ Ready, waiting for start    │
+│ FILLING    │ Blue        │ StatusRun    │ Pressurizing chambers       │
+│ REGULATING │ Blue        │ StatusRun    │ Adjusting to target         │
+│ STABILIZING│ Blue        │ StatusRun    │ Waiting for stable pressure │
+│ TESTING    │ Blue        │ StatusRun    │ Leak test in progress       │
+│ EMPTYING   │ Orange      │ StatusWarn   │ Releasing pressure          │
+│ COMPLETE   │ Green       │ StatusSuccess│ Test passed                 │
+│ ERROR      │ Red         │ StatusError  │ Test failed or error        │
+└────────────┴─────────────┴──────────────┴─────────────────────────────┘
+
+BUTTON STATES:
+┌────────────────────┬─────────────┬─────────────────────────────────────┐
+│ Test State         │ Start Button│ Stop Button                         │
+├────────────────────┼─────────────┼─────────────────────────────────────┤
+│ IDLE               │ ENABLED     │ DISABLED                            │
+│ COMPLETE           │ ENABLED     │ DISABLED                            │
+│ ERROR              │ ENABLED     │ DISABLED                            │
+│ FILLING/TESTING    │ DISABLED    │ ENABLED                             │
+└────────────────────┴─────────────┴─────────────────────────────────────┘
+
+COUNTER STATUS COLORS (Sequential Mode):
+┌─────────────────────┬─────────┬────────────────────────────────────────┐
+│ Validation Result   │ Color   │ Example Message                        │
+├─────────────────────┼─────────┼────────────────────────────────────────┤
+│ Valid (in sequence) │ Green   │ Counter OK: 00151 (Expected: 00151)   │
+│ Invalid (out of seq)│ Red     │ Counter ERROR: Expected 00151, got...  │
+│ Duplicate barcode   │ Yellow  │ Duplicate Barcode: 00150 already used │
+│ Format error        │ Red     │ Invalid barcode format                 │
+└─────────────────────┴─────────┴────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════
+                           UPDATE FREQUENCIES
+═══════════════════════════════════════════════════════════════════════════
+
+Component             │ Update Method              │ Frequency   │ Trigger
+──────────────────────┼────────────────────────────┼─────────────┼─────────
+Pressure Gauges       │ update_pressure_gauges()   │ 100ms (10Hz)│ Timer
+Timeline Progress     │ update_progress()          │ 1000ms (1Hz)│ Callback
+Status Message        │ update_status()            │ On-demand   │ Callback
+Chamber Failure       │ show_test_results()        │ On-demand   │ Callback
+Barcode Focus         │ _maintain_barcode_focus()  │ 500ms (2Hz) │ Timer
+State Change          │ _handle_state_change()     │ On-demand   │ Variable
+                      │                            │             │ Trace
+
+
+═══════════════════════════════════════════════════════════════════════════
+                        CANVAS OPTIMIZATION STRATEGY
+═══════════════════════════════════════════════════════════════════════════
+
+PRESSURE GAUGE CANVAS:
+┌────────────────────┬──────────────┬────────────────────────────────────┐
+│ Element Type       │ Tag          │ Redraw Frequency                   │
+├────────────────────┼──────────────┼────────────────────────────────────┤
+│ Background circle  │ "static"     │ Once (on initialization or fail)   │
+│ Scale arc          │ "static"     │ Once (on initialization or fail)   │
+│ Scale markers      │ "static"     │ Once (on initialization or fail)   │
+│ Scale labels       │ "static"     │ Once (on initialization or fail)   │
+│ Tolerance zone arc │ "static"     │ Once (on initialization or fail)   │
+│ Target marker △    │ "static"     │ Once (on initialization or fail)   │
+│ Threshold marker ▽ │ "static"     │ Once (on initialization or fail)   │
+│ Pivot circle ●     │ "static"     │ Once (on initialization or fail)   │
+│ Unit text "mbar"   │ "static"     │ Once (on initialization or fail)   │
+│ Pointer line /     │ "dynamic"    │ Every update (10 Hz)               │
+│ Digital value      │ "dynamic"    │ Every update (10 Hz)               │
+└────────────────────┴──────────────┴────────────────────────────────────┘
+
+OPTIMIZATION BENEFITS:
+• Reduces CPU usage (only 2 elements redrawn vs 11+ elements)
+• Eliminates flicker (static elements never cleared)
+• Smooth animation (pointer rotation only)
+• Fast updates (minimal canvas operations)
+
+TIMELINE CANVAS:
+• Full redraw on each update (simpler, less frequent - 1 Hz)
+• Only 4 elements total (background, progress, 2 labels)
+
+
+═══════════════════════════════════════════════════════════════════════════
+                    RESPONSIVE LAYOUT & SPACE MANAGEMENT
+═══════════════════════════════════════════════════════════════════════════
+
+NORMAL LAYOUT (Enough vertical space):
+┌─────────────────────────────────────────────────────┐
+│ Status Section             [70px height]            │
+│ Reference Section          [100-120px]              │
+│ Chamber Gauges             [200px, expand=True]     │  ◄ Takes
+│ Timeline Section           [80px]                   │    remaining
+│ Control Buttons            [70px]                   │    space
+└─────────────────────────────────────────────────────┘
+Total: ~520-540px minimum
+
+OPTIMIZED LAYOUT (Limited vertical space):
+┌─────────────────────────────────────────────────────┐
+│ Status Section             [60px] ↓ reduced         │
+│ Reference Section          [80px] ↓ reduced padding │
+│ Chamber Gauges             [150px] ↓ shrunk 25%     │  ◄ Compressed
+│ Timeline Section           [50px] ↓ shrunk 37%      │    to fit
+│ Control Buttons            [60px] ↓ reduced         │
+└─────────────────────────────────────────────────────┘
+Total: ~400px optimized
+
+TRIGGER: Content height > (screen_height - 150px)
+METHOD: _apply_space_optimization()
+
+OPTIMIZATIONS APPLIED:
+1. Reference frame padding: (15, 5, 15, 10) → (10, 2, 10, 5)
+2. Gauge size: 150px → 100px minimum (90% of current)
+3. Timeline height: Dynamic → 30px minimum (80% of current)
+
+
+═══════════════════════════════════════════════════════════════════════════
+                         FOCUS MANAGEMENT SYSTEM
+═══════════════════════════════════════════════════════════════════════════
+
+PURPOSE: Ensure barcode scanner input works reliably
+
+PROBLEM: Focus can be lost when:
+  • User clicks on other widgets
+  • Dialog boxes are shown (messagebox)
+  • Tab changes occur
+  • UI rebuilds happen (mode change)
+
+SOLUTION: Auto-focus restoration every 500ms
+
+IMPLEMENTATION:
+┌─────────────────────────────────────────────────────────────────────────┐
+│ _maintain_barcode_focus() - Runs every 500ms                           │
+│ ├─ Check if barcode_entry exists and is valid                          │
+│ ├─ Get current focus widget                                            │
+│ ├─ If focus NOT on barcode_entry:                                      │
+│ │   └─ Restore focus to barcode_entry                                  │
+│ ├─ Handle exceptions gracefully:                                       │
+│ │   ├─ KeyError: Dialog boxes (ignore, focus will restore after)      │
+│ │   └─ TclError: Widget destroyed (stop loop)                         │
+│ └─ Schedule next check in 500ms                                        │
+└─────────────────────────────────────────────────────────────────────────┘
+
+ACTIVE IN MODES: Reference, Sequential (not Manual)
+
+TRIGGERED BY:
+  • Barcode entry field creation
+  • Tab selection (on_tab_selected)
+  • Reference section rebuild (after mode change)
+
+STOPPED BY:
+  • Tab change to other tabs
+  • Widget destruction
+  • Mode change to Manual
+
+
+═══════════════════════════════════════════════════════════════════════════
+                          KEY INTERACTION FLOWS
+═══════════════════════════════════════════════════════════════════════════
+
+FLOW 1: STARTING A TEST IN SEQUENTIAL MODE
+┌─────────────────────────────────────────────────────────────────────────┐
+│ User Action          │ System Response                                  │
+├──────────────────────┼──────────────────────────────────────────────────┤
+│ 1. Scan barcode      │ • Barcode captured by entry field                │
+│    'EB3400151'       │ • <Return> triggers handle_barcode_scan()        │
+│                      │ • Calls handle_barcode_scan_with_counter()       │
+│                      │ • Validates format (9 chars, no dash)            │
+│                      │ • Parses: EB34 (ref) + 00151 (counter)           │
+│                      │ • Checks sequence (expected 00151)               │
+│                      │ • Checks for duplicates in database              │
+│                      │ • Loads test parameters from reference EB34      │
+│                      │ • Updates counter status label (green, OK)       │
+│                      │ • Clears barcode entry field                     │
+│                      │ • Shows "Reference EB34 loaded" in status        │
+│                      │ • Updates chamber gauges with new targets        │
+├──────────────────────┼──────────────────────────────────────────────────┤
+│ 2. Click "Start Test"│ • start_test() validates mode requirements       │
+│                      │ • Checks settings_mode = "sequential"            │
+│                      │ • Checks test_manager has valid reference        │
+│                      │ • Checks current_barcode exists (counter valid)  │
+│                      │ • Calls test_manager.start_test()                │
+│                      │ • Updates status: "FILLING"                      │
+│                      │ • Disables Start button, enables Stop button     │
+│                      │ • Status background turns blue                   │
+├──────────────────────┼──────────────────────────────────────────────────┤
+│ 3. Test runs...      │ • Gauges update every 100ms (pressure rising)    │
+│                      │ • Status changes: FILLING → REGULATING →         │
+│                      │   STABILIZING → TESTING                          │
+│                      │ • Timeline bar fills during TESTING phase        │
+│                      │ • All callbacks update UI in real-time           │
+├──────────────────────┼──────────────────────────────────────────────────┤
+│ 4. Test completes    │ • show_test_results() called with results        │
+│                      │ • Status: "COMPLETE" (green) or "ERROR" (red)    │
+│                      │ • Failed chambers highlighted (red background)   │
+│                      │ • Start button enabled again                     │
+│                      │ • After 3s: failure highlighting cleared         │
+└──────────────────────┴──────────────────────────────────────────────────┘
+
+
+FLOW 2: CHANGING TEST MODE FROM REFERENCE TO SEQUENTIAL
+┌─────────────────────────────────────────────────────────────────────────┐
+│ User Action          │ System Response                                  │
+├──────────────────────┼──────────────────────────────────────────────────┤
+│ 1. Go to Settings tab│ • Tab switch allowed (no test running)           │
+│                      │ • Main tab on_tab_deselected() returns True      │
+├──────────────────────┼──────────────────────────────────────────────────┤
+│ 2. Change test mode  │ • Settings dropdown changes to "Sequential"      │
+│    to "Sequential"   │ • settings_manager.set_setting('test_mode', ...) │
+│                      │ • Notifies all observers (including MainTab)     │
+│                      │ • MainTab.on_setting_changed() triggered         │
+├──────────────────────┼──────────────────────────────────────────────────┤
+│ 3. System rebuilds   │ • Logs mode change (Reference → Sequential)      │
+│    reference section │ • Stores current reference value (if any)        │
+│                      │ • test_manager.set_test_mode("manual")           │
+│                      │   (temporary until barcode scanned)              │
+│                      │ • Destroys old ref_frame                         │
+│                      │ • Creates new ref_frame                          │
+│                      │ • Packs after status section (stable position)   │
+│                      │ • _build_reference_content("sequential")         │
+│                      │ • Creates barcode entry field                    │
+│                      │ • Creates counter status label (now visible!)    │
+│                      │ • Starts _maintain_barcode_focus() loop          │
+│                      │ • update_all() refreshes displays                │
+│                      │ • Status: "Mode changed to: Sequential"          │
+├──────────────────────┼──────────────────────────────────────────────────┤
+│ 4. Return to Main tab│ • on_tab_selected() called                       │
+│                      │ • Verifies mode sync (Sequential = Sequential)   │
+│                      │ • Restores focus to barcode entry                │
+│                      │ • UI ready for barcode scanning                  │
+└──────────────────────┴──────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════
+                            SUMMARY & KEY POINTS
+═══════════════════════════════════════════════════════════════════════════
+
+DESIGN PHILOSOPHY:
+  ✓ Mode-adaptive UI (single interface, 3 behaviors)
+  ✓ Real-time feedback (10 Hz gauge updates, color coding)
+  ✓ Focus on usability (auto-focus, large targets, clear status)
+  ✓ Performance optimized (canvas tagging, selective redraws)
+  ✓ Responsive layout (adapts to screen size)
+  ✓ Error recovery (graceful failures, state restoration)
+
+CRITICAL FEATURES:
+  1. Enhanced pressure gauges with visual feedback
+  2. Mode-specific barcode handling (Reference vs Sequential)
+  3. Counter validation with quality override (Sequential)
+  4. Auto-focus maintenance for barcode scanning
+  5. Dynamic UI rebuild on mode changes
+  6. Chamber failure highlighting with auto-reset
+
+PERFORMANCE CHARACTERISTICS:
+  • Gauge updates: 10 Hz (every 100ms)
+  • Timeline updates: 1 Hz (every 1000ms) during TESTING only
+  • Focus checks: 2 Hz (every 500ms) in barcode modes
+  • Canvas optimization: 82% fewer redraws (2/11 elements dynamic)
+
+TARGET HARDWARE:
+  • Raspberry Pi with 7" touchscreen (800×480)
+  • Responsive to smaller displays (space optimization)
+  • Touch-friendly UI (large buttons, clear targets)
+
+MAIN DEPENDENCIES:
+  • test_manager: Test orchestration, state management
+  • settings_manager: Configuration, observer pattern
+  • main_tab_counter_integration: Counter validation (Sequential)
+  • quality_override_dialog: Override system (Sequential)
+
